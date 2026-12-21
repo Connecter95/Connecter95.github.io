@@ -1,933 +1,500 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Felix Teo - Senior Software Developer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #0A0E27;
-            --accent: #FF6B35;
-            --accent-light: #FFB88C;
-            --text: #2D3748;
-            --text-light: #718096;
-            --bg: #F7FAFC;
-            --white: #FFFFFF;
-            --border: #E2E8F0;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'IBM Plex Sans', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        /* Noise texture overlay */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.03;
-            z-index: 9999;
-            pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulance type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, var(--primary) 0%, #1a1f3a 100%);
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: float 20s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(-50px, -50px) scale(1.1); }
-        }
-
-        .hero-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 80px 60px;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 80px;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-left {
-            animation: slideInLeft 1s ease-out;
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-60px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .profile-image {
-            width: 280px;
-            height: 280px;
-            border-radius: 50%;
-            border: 6px solid #e7d5d5;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
-            object-fit: cover;
-            animation: fadeIn 1.2s ease-out;
-            position: relative;
-        }
-
-        .profile-placeholder {
-            width: 280px;
-            height: 280px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--accent-light));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 80px;
-            font-weight: 900;
-            color: white;
-            border: 6px solid var(--accent);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
-            font-family: 'Playfair Display', serif;
-        }
-
-        .hero-right h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 5rem;
-            font-weight: 900;
-            color: var(--white);
-            line-height: 1.1;
-            margin-bottom: 20px;
-            letter-spacing: -2px;
-            animation: slideInRight 1s ease-out 0.2s both;
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(60px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .hero-right .subtitle {
-            font-size: 1.5rem;
-            color: var(--accent-light);
-            font-weight: 300;
-            margin-bottom: 40px;
-            animation: slideInRight 1s ease-out 0.4s both;
-        }
-
-        .hero-right .summary {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 40px;
-            animation: slideInRight 1s ease-out 0.6s both;
-        }
-
-        .contact-bar {
-            display: flex;
-            gap: 30px;
-            flex-wrap: wrap;
-            animation: slideInRight 1s ease-out 0.8s both;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: rgba(255, 255, 255, 0.9);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            padding: 8px 0;
-            border-bottom: 2px solid transparent;
-        }
-
-        .contact-item:hover {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        .contact-item i {
-            color: var(--accent);
-            font-size: 1.1rem;
-        }
-
-        /* Main Content */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 60px;
-        }
-
-        /* Section Headers */
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 50px;
-            position: relative;
-        }
-
-        .section-header::after {
-            content: '';
-            flex: 1;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
-        }
-
-        .section-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: -1px;
-        }
-
-        .section-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 5rem;
-            font-weight: 900;
-            color: var(--accent);
-            opacity: 0.2;
-            line-height: 1;
-        }
-
-        /* Skills Section - Masonry Grid */
-        .skills-masonry {
-            columns: 4;
-            column-gap: 25px;
-            margin-bottom: 80px;
-        }
-
-        .skill-card {
-            break-inside: avoid;
-            background: var(--white);
-            padding: 30px;
-            border-radius: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent), var(--accent-light));
-            transform: scaleX(0);
-            transition: transform 0.4s ease;
-            transform-origin: left;
-        }
-
-        .skill-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .skill-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
-        }
-
-        .skill-card h3 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .skill-card h3 i {
-            color: var(--accent);
-            font-size: 1.1rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            background: linear-gradient(135deg, var(--primary), #1a1f3a);
-            color: white;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            cursor: default;
-        }
-
-        .tag:hover {
-            transform: scale(1.05);
-            background: linear-gradient(135deg, var(--accent), var(--accent-light));
-        }
-
-        /* Experience Section - Timeline */
-        .experience-timeline {
-            position: relative;
-            padding-left: 80px;
-            margin-bottom: 80px;
-        }
-
-        .experience-timeline::before {
-            content: '';
-            position: absolute;
-            left: 30px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(180deg, var(--accent), var(--accent-light));
-        }
-
-        .experience-item {
-            position: relative;
-            margin-bottom: 60px;
-            animation: fadeInUp 0.8s ease-out both;
-        }
-
-        .experience-item::before {
-            content: '';
-            position: absolute;
-            left: -62px;
-            top: 5px;
-            width: 24px;
-            height: 24px;
-            background: var(--accent);
-            border-radius: 50%;
-            border: 4px solid var(--bg);
-            box-shadow: 0 0 0 4px var(--accent-light);
-            z-index: 1;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .experience-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-            border-left: 4px solid var(--accent);
-            transition: all 0.4s ease;
-        }
-
-        .experience-card:hover {
-            transform: translateX(10px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
-        }
-
-        .experience-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .job-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
-            line-height: 1.3;
-        }
-
-        .company {
-            font-size: 1.2rem;
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .date-badge {
-            background: var(--primary);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .experience-card ul {
-            list-style: none;
-            margin-top: 20px;
-        }
-
-        .experience-card li {
-            position: relative;
-            padding-left: 30px;
-            margin-bottom: 15px;
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        .experience-card li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .experience-card strong {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* Education & Languages Grid */
-        .two-col-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 80px;
-        }
-
-        .info-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-            transition: all 0.4s ease;
-        }
-
-        .info-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
-        }
-
-        .info-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .info-card h3 i {
-            color: var(--accent);
-        }
-
-        .education-item {
-            margin-bottom: 25px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .education-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .education-item h4 {
-            font-size: 1.2rem;
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .education-school {
-            color: var(--accent);
-            font-weight: 500;
-            margin-bottom: 5px;
-        }
-
-        .education-date {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        .language-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-
-        .language-pill {
-            background: linear-gradient(135deg, var(--primary), #1a1f3a);
-            color: white;
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-        }
-
-        .language-pill:hover {
-            transform: scale(1.05);
-            background: linear-gradient(135deg, var(--accent), var(--accent-light));
-        }
-
-        /* Footer */
-        footer {
-            background: var(--primary);
-            color: white;
-            padding: 60px;
-            text-align: center;
-            margin-top: 80px;
-        }
-
-        footer p {
-            font-size: 1rem;
-            opacity: 0.8;
-        }
-
-        /* Scroll Reveal Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 50px;
-            }
-
-            .hero-left {
-                display: flex;
-                justify-content: center;
-            }
-
-            .skills-masonry {
-                columns: 2;
-            }
-
-            .two-col-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 40px 25px;
-            }
-
-            .hero-content {
-                padding: 60px 25px;
-            }
-
-            .hero-right h1 {
-                font-size: 3rem;
-            }
-
-            .section-header h2 {
-                font-size: 2rem;
-            }
-
-            .section-number {
-                font-size: 3rem;
-            }
-
-            .skills-masonry {
-                columns: 1;
-            }
-
-            .experience-timeline {
-                padding-left: 40px;
-            }
-
-            .experience-timeline::before {
-                left: 15px;
-            }
-
-            .experience-item::before {
-                left: 3px;
-            }
-
-            .contact-bar {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .language-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .profile-image,
-            .profile-placeholder {
-                width: 200px;
-                height: 200px;
-                font-size: 60px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felix Teo - Senior Software Developer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233f;--text:#3b4a61;--muted:#6b7890;--paper:#f4f6fa;--white:#fff;--line:#dbe1ec;--blue:#2456e6;--mint:#8ee6c9;--display:'Bricolage Grotesque',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--paper);color:var(--text);line-height:1.7}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3,.job-title{font-family:var(--display);color:var(--ink);line-height:1.15}
+.wrap,.hero-content,.container{max-width:1120px;margin:0 auto;padding-left:32px;padding-right:32px}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(16,35,63,.94);backdrop-filter:blur(12px);color:#fff}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+.nav a{text-decoration:none;font-size:.9rem}
+.nav .brand{font-family:var(--display);font-weight:800}
+.nav-links{display:flex;flex-wrap:wrap;gap:6px 26px}
+.nav-links a{color:#c6d0e3;border-bottom:2px solid transparent}
+.nav-links a:hover{color:#fff;border-color:var(--mint)}
+
+.hero{background:var(--ink) radial-gradient(ellipse at 85% 0%,#21478a 0%,transparent 60%);color:#d5ddec}
+.hero-content{display:grid;grid-template-columns:1fr 300px;gap:64px;align-items:center;padding-top:88px;padding-bottom:88px}
+.hero-left{grid-column:2;grid-row:1;justify-self:center}
+.hero-right{grid-column:1;grid-row:1}
+.profile-image{width:300px;height:360px;object-fit:cover;border-radius:160px 160px 20px 20px;border:1px solid rgba(255,255,255,.25);box-shadow:16px 16px 0 var(--blue)}
+.hero h1{color:#fff;font-size:clamp(2.8rem,7vw,5rem);font-weight:800;letter-spacing:-.025em;margin-bottom:14px}
+.subtitle{color:var(--mint);font-size:1.3rem;margin-bottom:24px}
+.summary{max-width:62ch;font-weight:300;font-size:1.08rem;margin-bottom:34px}
+.contact-bar{display:flex;flex-wrap:wrap;gap:10px}
+.contact-item{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(255,255,255,.2);border-radius:8px;text-decoration:none;font-size:.92rem;color:#fff;transition:background .2s,border-color .2s}
+.contact-item:hover{background:rgba(255,255,255,.1);border-color:var(--mint)}
+.contact-item i{color:var(--mint)}
+
+.container{padding-top:80px}
+.section-header{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:36px}
+.section-header h2{font-size:2.2rem;letter-spacing:-.02em}
+.section-number{font-family:var(--display);font-weight:600;color:var(--blue)}
+
+.skills-masonry{background:var(--white);border:1px solid var(--line);border-radius:16px;margin-bottom:88px;box-shadow:0 18px 40px -28px rgba(16,35,63,.35)}
+.skill-card{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:center;padding:24px 32px}
+.skill-card+.skill-card{border-top:1px solid var(--line)}
+.skill-card h3{font-size:1.1rem;display:flex;gap:12px;align-items:center}
+.skill-card h3 i{color:var(--blue);width:22px;text-align:center}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:4px 13px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:.88rem;font-weight:500;transition:background .2s,color .2s}
+.tag:hover{background:var(--blue);color:#fff}
+
+.experience-timeline{margin-bottom:88px}
+.experience-card{display:grid;grid-template-columns:240px 1fr;gap:32px;padding-bottom:52px}
+.experience-header{align-self:start;position:sticky;top:90px}
+.job-title{font-size:1.35rem;font-weight:600}
+.company{color:var(--blue);font-weight:600;font-size:.95rem;margin:6px 0 12px}
+.date-badge{display:inline-block;font-size:.85rem;color:var(--muted);border:1px solid var(--line);background:var(--white);border-radius:6px;padding:3px 10px}
+.experience-card>ul{list-style:none;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:30px 34px;transition:border-color .2s,box-shadow .2s}
+.experience-card:hover>ul{border-color:var(--blue);box-shadow:0 18px 40px -24px rgba(36,86,230,.45)}
+.experience-card li{position:relative;padding-left:22px;margin-bottom:12px}
+.experience-card li:last-child{margin-bottom:0}
+.experience-card li::before{content:'';position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--blue)}
+.experience-card li ul{list-style:none;margin-top:10px}
+.experience-card strong{color:var(--ink);font-weight:600}
+.experience-card strong a{color:var(--blue);text-underline-offset:3px}
+
+.two-col-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-bottom:88px}
+.info-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:34px}
+.info-card h3{font-size:1.5rem;display:flex;gap:12px;margin-bottom:24px}
+.info-card h3 i{color:var(--blue)}
+.education-item+.education-item{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.education-item h4{color:var(--ink)}
+.education-school{color:var(--blue);font-weight:500}
+.education-date{color:var(--muted);font-size:.9rem}
+.language-grid{display:grid;gap:10px}
+.language-pill{padding:14px 20px;background:var(--ink);color:#fff;border-radius:8px;font-weight:500}
+
+footer{background:var(--ink);color:#c6d0e3;text-align:center;padding:40px 24px}
+
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.js .reveal.active{opacity:1;transform:none}
+
+@media(max-width:900px){
+.hero-content{grid-template-columns:1fr;gap:44px;padding-top:56px;padding-bottom:64px}
+.hero-left,.hero-right{grid-column:1;grid-row:auto}
+.hero-left{justify-self:start}
+.profile-image{width:200px;height:240px}
+.skill-card,.experience-card,.two-col-grid{grid-template-columns:1fr}
+.experience-card{gap:16px}
+.experience-header{position:static}
+}
+@media(max-width:560px){
+html{scroll-padding-top:120px}
+.wrap,.hero-content,.container{padding-left:20px;padding-right:20px}
+.container{padding-top:56px}
+.contact-bar{flex-direction:column}
+.section-header h2{font-size:1.7rem}
+.skill-card,.experience-card>ul,.info-card{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.js .reveal{opacity:1;transform:none;transition:none}
+}
+
+.progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--mint);transform-origin:left;transform:scaleX(0)}
+.nav-links a.on{color:#fff;border-color:var(--mint)}
+.nav-links .nav-mail{color:var(--mint)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--x,70%) var(--y,30%),rgba(142,230,201,.13),transparent 70%)}
+.hero-content{position:relative;z-index:1}
+.hero h1{font-size:clamp(3rem,8vw,5.8rem);line-height:1}
+.subtitle{font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:500}
+.hero-right>*{animation:rise .7s ease both}
+.hero-right>:nth-child(2){animation-delay:.1s}.hero-right>:nth-child(3){animation-delay:.2s}.hero-right>:nth-child(4){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.profile-image{transition:box-shadow .3s}.profile-image:hover{box-shadow:8px 8px 0 var(--mint)}
+.path{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:64px}
+.path a{display:block;height:100%;padding:18px 12px 0 0;text-decoration:none;border-top:3px solid var(--line);position:relative;transition:border-color .2s}
+.path a::before{content:'';position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+.path a:hover,.path a:focus-visible{border-color:var(--blue)}
+.path li:last-child a::before{background:var(--blue);box-shadow:0 0 0 5px rgba(36,86,230,.18)}
+.path small,.path b,.path span{display:block;line-height:1.35}
+.path small,.path span{font-size:.78rem;color:var(--muted)}
+.path b{color:var(--ink);font-size:.92rem;margin:4px 0}
+.experience-timeline{position:relative}
+.experience-card>ul{position:relative}
+@media(min-width:901px){
+.experience-timeline::before{content:'';position:absolute;left:255px;top:8px;bottom:52px;width:2px;background:var(--line)}
+.experience-card>ul::before{content:'';position:absolute;left:-23px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+}
+.experience-card li.project{margin:18px 0;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--paper);transition:transform .2s,border-color .2s}
+.experience-card li.project:hover{transform:translateY(-3px);border-color:var(--blue)}
+.experience-card li.project::before{display:none}
+.project>strong:first-child{display:block;font:600 1.25rem var(--display);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips .tag{background:var(--white)}.chips .tag:hover{color:var(--ink)}
+.skill-card{transition:background .2s}.skill-card:hover{background:#f8faff}
+@media(max-width:900px){
+.path{grid-template-columns:1fr}
+.path a{border-top:0;border-left:3px solid var(--line);padding:0 0 22px 22px}
+.path a::before{top:3px;left:-8px}
+}
+@media(max-width:560px){.nav{font-size:.9rem}.nav .nav-mail{width:100%}html{scroll-padding-top:160px}}
+@media(prefers-reduced-motion:reduce){.hero-right>*{animation:none}}
+
+body::before{content:'';position:fixed;inset:-20% 0;z-index:-1;pointer-events:none;background:radial-gradient(40% 30% at 10% 30%,rgba(36,86,230,.14),transparent),radial-gradient(35% 28% at 90% 70%,rgba(142,230,201,.22),transparent);transform:translateY(var(--drift,0))}
+.space{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.contact-item{background:rgba(255,255,255,.06);backdrop-filter:blur(10px);transition:transform .2s,background .2s,border-color .2s}
+.skills-masonry,.info-card,.experience-card>ul{background:rgba(255,255,255,.74);backdrop-filter:blur(14px)}
+.skill-card:hover{background:rgba(255,255,255,.7)}
+.section-header{position:relative}
+.section-header::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--mint));transform:scaleX(0);transform-origin:left;transition:transform 1s .2s}
+.section-header.active::after{transform:scaleX(1)}
+.eco{display:grid;grid-template-columns:230px 1fr;gap:20px;margin-bottom:24px;padding:20px;border-radius:20px;background:var(--ink);box-shadow:0 30px 60px -30px rgba(16,35,63,.7)}
+.eco[hidden]{display:none}
+.eco-tabs{display:flex;flex-direction:column;gap:6px}
+.eco-tabs button{font:500 .92rem 'IBM Plex Sans',sans-serif;text-align:left;padding:10px 14px;border-radius:9px;border:1px solid transparent;background:none;color:#c6d0e3;cursor:pointer}
+.eco-tabs button:hover{background:rgba(255,255,255,.08)}
+.eco-tabs button[aria-pressed=true]{color:#fff;border-color:var(--mint);background:rgba(142,230,201,.12)}
+.eco-map{position:relative;height:380px}
+.eco-map svg{position:absolute;inset:0;width:100%;height:100%}
+.eco-map line{stroke:var(--mint);stroke-opacity:.45;stroke-dasharray:4 6;vector-effect:non-scaling-stroke;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.node{position:absolute;translate:-50% -50%;white-space:nowrap;padding:6px 13px;border-radius:30px;color:#fff;font-size:.85rem;background:#1b355f;border:1px solid rgba(255,255,255,.25);animation:pop .4s ease both;transition:scale .2s,border-color .2s}
+.node:hover{scale:1.1;border-color:var(--mint);box-shadow:0 0 22px rgba(142,230,201,.45)}
+.node.hub{background:var(--blue);font-weight:600;padding:12px 18px}
+@keyframes pop{from{opacity:0;scale:.6}}
+.experience-card li.project{background:radial-gradient(260px circle at var(--mx,50%) var(--my,-40%),rgba(36,86,230,.13),transparent),var(--paper)}
+@media(max-width:900px){.eco{grid-template-columns:1fr}.eco-tabs{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:560px){.eco{padding:14px}.node{font-size:.74rem;padding:4px 9px}.node.hub{max-width:120px;white-space:normal;text-align:center}}
+@media(prefers-reduced-motion:reduce){.eco-map line,.node{animation:none}.section-header::after{transition:none}body::before{transform:none}}
+</style>
 </head>
 <body>
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-left">
-                <img src="profile.jpg" alt="Teo Soon Huat" class="profile-image">
-            </div>
-            <div class="hero-right">
-                <h1>TEO SOON HUAT</h1>
-                <p class="subtitle">Senior Software Developer • Full-Stack Engineer</p>
-                <p class="summary">
-                    Senior Software Developer focused on backend development, with strong experience in SQL, system design, node js and Laravel applications. I’ve worked on large-scale, microservices-based systems and handling complex business logic, translating it into practical, reliable solutions that support real business needs.
-                </p>
-                <div class="contact-bar">
-                    <a href="mailto:felixteo95@outlook.com" class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>felixteo95@outlook.com</span>
-                    </a>
-                    <a href="tel:+60166673123" class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+6016-6673123</span>
-                    </a>
-                    <a href="https://linkedin.com/in/felix-teo-1174621b2/" target="_blank" class="contact-item">
-                        <i class="fab fa-linkedin"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="#" class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Malaysia</span>
-                    </a>
+<nav class="nav">
+  <i class="progress"></i>
+  <div class="wrap">
+    <a href="#top" class="brand">TEO SOON HUAT</a>
+    <div class="nav-links">
+      <a href="#skills">Technical Arsenal</a>
+      <a href="#experience">Career Journey</a>
+      <a href="#background">Background</a>
+      <a class="nav-mail" href="mailto:felixteo95@outlook.com"><i class="fas fa-envelope"></i> felixteo95@outlook.com</a>
+    </div>
+  </div>
+</nav>
 
-                    <a href="https://github.com/Connecter95/" target="_blank" class="contact-item">
-                        <i class="fab fa-github"></i>
-                        <span>GitHub</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="hero" id="top">
+  <canvas class="space" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <div class="hero-left">
+      <img src="profile.jpg" alt="Teo Soon Huat" class="profile-image">
+    </div>
+    <div class="hero-right">
+      <h1>TEO SOON HUAT</h1>
+      <p class="subtitle">Senior Software Developer • Full-Stack Engineer</p>
+      <p class="summary">Senior Software Developer focused on backend development, with strong experience in SQL, system design, node js and Laravel applications. I’ve worked on large-scale, microservices-based systems and handling complex business logic, translating it into practical, reliable solutions that support real business needs.</p>
+      <div class="contact-bar">
+        <a href="mailto:felixteo95@outlook.com" class="contact-item"><i class="fas fa-envelope"></i><span>felixteo95@outlook.com</span></a>
+        <a href="tel:+60166673123" class="contact-item"><i class="fas fa-phone"></i><span>+6016-6673123</span></a>
+        <a href="https://linkedin.com/in/felix-teo-1174621b2/" target="_blank" class="contact-item"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
+        <a href="#" class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Malaysia</span></a>
+        <a href="https://github.com/Connecter95/" target="_blank" class="contact-item"><i class="fab fa-github"></i><span>GitHub</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Main Content -->
-    <div class="container">
-        <!-- Skills Section -->
-        <div class="section-header reveal">
-            <span class="section-number">01</span>
-            <h2>Technical Arsenal</h2>
-        </div>
-        
-        <div class="skills-masonry reveal">
-            <div class="skill-card">
-                <h3><i class="fab fa-react"></i> Frontend</h3>
-                <div class="skill-tags">
-                    <span class="tag">Angular</span>
-                    <span class="tag">Flutter</span>
-                    <span class="tag">Next.js</span>
-                    <span class="tag">React</span>
-                    <span class="tag">Vue</span>
-                    <span class="tag">HTML5</span>
-                    <span class="tag">CSS3</span>
-                    <span class="tag">jQuery</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3><i class="fas fa-server"></i> Backend</h3>
-                <div class="skill-tags">
-                    <span class="tag">Node.js</span>
-                    <span class="tag">PHP</span>
-                    <span class="tag">Laravel</span>
-                    <span class="tag">CodeIgniter</span>
-                    <span class="tag">Prisma</span>
-                    <span class="tag">Sequelize</span>
-                    <span class="tag">Ionic</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3><i class="fas fa-database"></i> Databases</h3>
-                <div class="skill-tags">
-                    <span class="tag">MySQL</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">Firebase</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3><i class="fas fa-mobile-alt"></i> Mobile Development</h3>
-                <div class="skill-tags">
-                    <span class="tag">Flutter</span>
-                    <span class="tag">Ionic</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3><i class="fas fa-tools"></i> Skills</h3>
-                <div class="skill-tags">
-                    <span class="tag">REST APIs</span>
-                    <span class="tag">OpenAPI</span>
-                    <span class="tag">iPay88</span>
-                    <span class="tag">ERP Systems</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Experience Section -->
-        <div class="section-header reveal">
-            <span class="section-number">02</span>
-            <h2>Career Journey</h2>
-        </div>
-
-        <div class="experience-timeline">
-            <div class="experience-item reveal">
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div>
-                            <p class="job-title">Software Engineer</p>
-                            <p class="company">TC ITECH SDN BHD</p>
-                        </div>
-                        <span class="date-badge">Jun 2024 – Present</span>
-                    </div>
-                    <ul>
-                        <li><strong>System Modernization:</strong> Optimized and enhanced a high-complexity core system modules Sales, Service, Spare Parts, Pricing Modules and other modules, improving system stability.</li>
-                        <li><strong>Regulatory Compliance:</strong> Integrated core systems with the own 3rd party "Evois" platform to implement e-Invoicing, ensuring 100% compliance with new regulatory requirements.</li>
-                        <li><strong>R&D:</strong> Research and prototyping for Flutter-based Android development, successfully integrating hardware-level Chainway C72 barcode scanning capabilities.</li>
-                        <li><strong>Mobile Development:</strong> Upgraded the "DriveOn" Ionic application to support Android 16 and the latest SDKs and implement Account Deletion, ensuring continued Google Play Store and iOS App Store compliance.</li>
-                        <li><strong>Connect 3.0:</strong> A login feature for the multiple system internal/external user to login application, as system maintenance and provide support for internal users.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="experience-item reveal">
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div>
-                            <p class="job-title">Senior PHP Developer / Team Lead</p>
-                            <p class="company">AFIC SOLUTIONS</p>
-                        </div>
-                        <span class="date-badge">Jun 2022 – Jun 2024</span>
-                    </div>
-                    <ul>
-                        <li><strong>Software Development:</strong> Worked on accounting software development and enhancements, contributing to both new features and change requests.</li>
-                        <li><strong>Team Leadership:</strong> Led the development team, guiding junior developers and new joiners on coding practices, debugging, and troubleshooting.</li>
-                        <li><strong>Project Coordination:</strong> Conducted daily stand-ups with Fusionex and other compines, coordinated team progress, and participated in sprint planning, feature discussions, and task assignments.</li>
-                        <li><strong>System & Feature Design:</strong> Participated in database schema design, UI flow, API (OpenAPI) design, and implementing complex business logic for new features.</li>
-                        <li><strong>Version Control & Code Quality:</strong> Managed Git repositories, including code reviews, tagging, versioning, and maintaining release notes in GitLab.</li>
-                        <li><strong>Deployment Support:</strong> Maintained ALPHA and BETA environments by updating Docker containers and performing minor adjustments to ensure smooth feature releases.</li>
-                        <li><strong>Problem Solving & Optimization:</strong> Investigated and resolved production issues, performed root cause analysis, and implemented improvements for system reliability and performance.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="experience-item reveal">
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div>
-                            <p class="job-title">Senior Software Developer</p>
-                            <p class="company">ETCTECH Global Sdn Bhd</p>
-                        </div>
-                        <span class="date-badge">2021 – 2022</span>
-                    </div>
-                    <ul>
-                        <li><strong>Project Maintenance & Enhancement:</strong> Supported and enhanced multiple Laravel-based projects individually, taking responsibility for ongoing improvements, bug fixes, performance optimization, and deploying updates via cPanel hosting.</li>
-
-                        <li><strong><a href="https://www.jlbeautycare.com.my/" target="_blank">JL Beauty:</a></strong> Took over the project from a junior developer, ensuring smooth maintenance and enhancements. Resolved multiple slow-loading performance issues, added new features like E-leave, integrated the Ipay88 payment gateway, fixed transaction bugs, and optimized sales reporting speed and support MY/SG cross country feature, cronjob calculation commission and more.</li>
-                        
-                        <li><strong><a href="https://www.eightiin.com/" target="_blank">Eightiin:</a></strong> Developed and enhanced features for the fashion e-commerce platform. Implemented a custom marquee header, integrated Facebook Pixel for tracking, developed the Lookbook feature, improved the email subscription pop-ups, built inventory management for complex SKUs with different colors and sizes, integrated the system to synchronize product information across platforms, implemented Google Tag Manager analytics, created promotion and discount settings, and added live chat functionality.</li>
-
-                        <li><strong>Axiata Project :</strong> Implemented Laravel WebSockets for real-time features and green screen animation using Socket.IO to enable interactive screen effects and dynamic content display.</li>
-                        
-                        <li><strong>Collaboration & Reporting:</strong> Coordinated closely with project leads and clients, reporting progress, gathering requirements, and ensuring solutions met business needs efficiently.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="experience-item reveal">
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div>
-                            <p class="job-title">PHP Software Developer</p>
-                            <p class="company">Wellous Sdn Bhd</p>
-                        </div>
-                        <span class="date-badge">Jun 2020 – May 2021</span>
-                    </div>
-                    <ul>
-                        <li><strong>Full-Stack Development & Support:</strong> Worked in an Agile environment as a full-stack developer, assisting internal and overseas staff requests for the MLM system, developing new features, enhancing existing modules, optimizing code performance, and deploying updates.</li>
-                        
-                        <li><strong>Multi-Country System Handling:</strong> Supported staff and dealers across multiple countries including Taiwan, Indonesia, Brunei, Malaysia, Singapore, Thailand, and more, ensuring smooth operations and system usability for all regions.</li>
-                        
-                        <li><strong>Complex MLM System Implementation:</strong> Managed modules for Accounts, Reports, Commissions, Inventory, Courier Shipping, and Payment Gateways. Implemented complex commission calculation logic for dealers and generated large-scale transactional reports for management.</li>
-                        
-                        <li><strong>Key Achievements:</strong>
-                            <ul>
-                                <li>Created a new E-ticket web app to handle support ticket submissions from mobile apps, routing tickets to internal staff for dealer support efficiently.</li>
-                                <li>Implemented Midtrans payment gateway for seamless transactions for Indonesian dealers.</li>
-                                <li>Contributed to system scalability and performance to handle multi-million-dollar monthly revenue and high transaction volumes during the pandemic MCO.</li>
-                            </ul>
-                        </li>
-                        
-                        <li><strong>Collaboration & Cross-Functional Work:</strong> Coordinated with multiple internal departments to gather requirements, deliver solutions, and ensure system reliability for high-volume operations.</li>
-                    </ul>
-                </div>
-            </div>
-
-			<div class="experience-item reveal">
-				<div class="experience-card">
-					<div class="experience-header">
-						<div>
-							<p class="job-title">Software Developer</p>
-							<p class="company">XEERSOFT SDN BHD</p>
-						</div>
-						<span class="date-badge">Sep 2018 – May 2020</span>
-					</div>
-					<ul>
-						<li><strong>ERP System Development:</strong> Contributed to the development and maintenance of a large-scale ERP system built with vanilla PHP under guidance from senior developers.</li>
-						
-						<li><strong>Module Support:</strong> Worked on various modules including Accounting, Inventory, Retail (POS), Loyalty Membership, HR & Payroll, Time Attendance, and reporting features.</li>
-						
-						<li><strong>Feature Enhancement:</strong> Assisted in implementing and enhancing business logic based on client requirements, ensuring system functionality across different modules.</li>
-						
-						<li><strong>Bug Fixing & Maintenance:</strong> Handled bug fixes, system improvements, and basic performance optimizations to maintain system stability.</li>
-						
-						<li><strong>Reporting & APIs:</strong> Assisted in developing reporting features and JSON APIs for system integration.</li>
-						
-						<li><strong>Learning & Collaboration:</strong> Worked closely with senior developers to understand system architecture, business logic, and best practices in software development.</li>
-					</ul>
-				</div>
-			</div>
-
-            <div class="experience-item reveal">
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div>
-                            <p class="job-title">Web Developer / Designer</p>
-                            <p class="company">EVERWORKS</p>
-                        </div>
-                        <span class="date-badge">Mar 2016 – Feb 2017</span>
-                    </div>
-                    <ul>
-                        <li><strong>Frontend Engineering:</strong> Converted complex PSD designs into responsive, pixel-perfect HTML/CSS layouts.</li>
-                        <li><strong>UI/UX Maintenance:</strong> Managed company website performance and performed ongoing UI/UX optimizations.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- Education & Languages -->
-        <div class="section-header reveal">
-            <span class="section-number">03</span>
-            <h2>Background</h2>
-        </div>
-
-        <div class="two-col-grid">
-            <div class="info-card reveal">
-                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
-                <div class="education-item">
-                    <h4>Diploma in Information Technology</h4>
-                    <p class="education-school">Multimedia University</p>
-                    <p class="education-date">2013 – 2016</p>
-                </div>
-                <div class="education-item">
-                    <h4>Sijil Pelajaran Malaysia</h4>
-                    <p class="education-school">S.M.K Bukit Mewah</p>
-                    <p class="education-date">2008 – 2012</p>
-                </div>
-            </div>
-
-            <div class="info-card reveal">
-                <h3><i class="fas fa-language"></i> Languages</h3>
-                <div class="language-grid">
-                    <div class="language-pill">Chinese</div>
-                    <div class="language-pill">English</div>
-                    <div class="language-pill">Malay</div>
-                </div>
-            </div>
-        </div>
+<div class="container">
+  <div class="section-header reveal" id="skills"><span class="section-number">01</span><h2>Technical Arsenal</h2></div>
+  <div class="eco reveal" hidden><div class="eco-tabs" role="group" aria-labelledby="skills"></div><div class="eco-map" aria-live="polite"></div></div>
+  <div class="skills-masonry reveal">
+    <div class="skill-card">
+      <h3><i class="fab fa-react"></i> Frontend</h3>
+      <div class="skill-tags"><span class="tag">Angular</span> <span class="tag">Flutter</span> <span class="tag">Next.js</span> <span class="tag">React</span> <span class="tag">Vue</span> <span class="tag">HTML5</span> <span class="tag">CSS3</span> <span class="tag">jQuery</span></div>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-server"></i> Backend</h3>
+      <div class="skill-tags"><span class="tag">Node.js</span> <span class="tag">PHP</span> <span class="tag">Laravel</span> <span class="tag">CodeIgniter</span> <span class="tag">Prisma</span> <span class="tag">Sequelize</span> <span class="tag">Ionic</span></div>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-database"></i> Databases</h3>
+      <div class="skill-tags"><span class="tag">MySQL</span> <span class="tag">PostgreSQL</span> <span class="tag">Firebase</span></div>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-sitemap"></i> Architecture</h3>
+      <div class="skill-tags"><span class="tag">Microservices</span> <span class="tag">System design</span> <span class="tag">REST APIs</span> <span class="tag">OpenAPI</span></div>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-mobile-alt"></i> Mobile Development</h3>
+      <div class="skill-tags"><span class="tag">Flutter</span> <span class="tag">Ionic</span></div>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-tools"></i> Skills</h3>
+      <div class="skill-tags"><span class="tag">iPay88</span> <span class="tag">ERP Systems</span></div>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-code-branch"></i> Tools</h3>
+      <div class="skill-tags"><span class="tag">Git</span> <span class="tag">GitLab</span> <span class="tag">Docker</span> <span class="tag">cPanel</span> <span class="tag">Google Tag Manager</span></div>
+    </div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Teo Soon Huat</p>
-    </footer>
+  <div class="section-header reveal" id="experience"><span class="section-number">02</span><h2>Career Journey</h2></div>
+  <ol class="path"><li><a href="#job6"><small>Mar 2016 – Feb 2017</small><b>Web Developer / Designer</b><span>EVERWORKS</span></a></li><li><a href="#job5"><small>Sep 2018 – May 2020</small><b>Software Developer</b><span>XEERSOFT SDN BHD</span></a></li><li><a href="#job4"><small>Jun 2020 – May 2021</small><b>PHP Software Developer</b><span>Wellous Sdn Bhd</span></a></li><li><a href="#job3"><small>2021 – 2022</small><b>Senior Software Developer</b><span>ETCTECH Global Sdn Bhd</span></a></li><li><a href="#job2"><small>Jun 2022 – Jun 2024</small><b>Senior PHP Developer / Team Lead</b><span>AFIC SOLUTIONS</span></a></li><li><a href="#job1"><small>Jun 2024 – Present</small><b>Software Engineer</b><span>TC ITECH SDN BHD</span></a></li></ol>
+  <div class="experience-timeline">
+    <div class="experience-item reveal" id="job1"><div class="experience-card">
+      <div class="experience-header"><div><p class="job-title">Software Engineer</p><p class="company">TC ITECH SDN BHD</p></div><span class="date-badge">Jun 2024 – Present</span></div>
+      <ul>
+        <li><strong>System Modernization:</strong> Optimized and enhanced a high-complexity core system modules Sales, Service, Spare Parts, Pricing Modules and other modules, improving system stability.</li>
+        <li><strong>Regulatory Compliance:</strong> Integrated core systems with the own 3rd party "Evois" platform to implement e-Invoicing, ensuring 100% compliance with new regulatory requirements.</li>
+        <li><strong>R&D:</strong> Research and prototyping for Flutter-based Android development, successfully integrating hardware-level Chainway C72 barcode scanning capabilities.</li>
+        <li><strong>Mobile Development:</strong> Upgraded the "DriveOn" Ionic application to support Android 16 and the latest SDKs and implement Account Deletion, ensuring continued Google Play Store and iOS App Store compliance.</li>
+        <li><strong>Connect 3.0:</strong> A login feature for the multiple system internal/external user to login application, as system maintenance and provide support for internal users.</li>
+      </ul>
+    </div></div>
 
-    <script>
-        // Scroll reveal animation
-        const reveals = document.querySelectorAll('.reveal');
-        
-        const revealOnScroll = () => {
-            reveals.forEach(element => {
-                const elementTop = element.getBoundingClientRect().top;
-                const elementVisible = 150;
-                
-                if (elementTop < window.innerHeight - elementVisible) {
-                    element.classList.add('active');
-                }
+    <div class="experience-item reveal" id="job2"><div class="experience-card">
+      <div class="experience-header"><div><p class="job-title">Senior PHP Developer / Team Lead</p><p class="company">AFIC SOLUTIONS</p></div><span class="date-badge">Jun 2022 – Jun 2024</span></div>
+      <ul>
+        <li><strong>Software Development:</strong> Worked on accounting software development and enhancements, contributing to both new features and change requests.</li>
+        <li><strong>Team Leadership:</strong> Led the development team, guiding junior developers and new joiners on coding practices, debugging, and troubleshooting.</li>
+        <li><strong>Project Coordination:</strong> Conducted daily stand-ups with Fusionex and other compines, coordinated team progress, and participated in sprint planning, feature discussions, and task assignments.</li>
+        <li><strong>System & Feature Design:</strong> Participated in database schema design, UI flow, API (OpenAPI) design, and implementing complex business logic for new features.</li>
+        <li><strong>Version Control & Code Quality:</strong> Managed Git repositories, including code reviews, tagging, versioning, and maintaining release notes in GitLab.</li>
+        <li><strong>Deployment Support:</strong> Maintained ALPHA and BETA environments by updating Docker containers and performing minor adjustments to ensure smooth feature releases.</li>
+        <li><strong>Problem Solving & Optimization:</strong> Investigated and resolved production issues, performed root cause analysis, and implemented improvements for system reliability and performance.</li>
+      </ul>
+    </div></div>
+
+    <div class="experience-item reveal" id="job3"><div class="experience-card">
+      <div class="experience-header"><div><p class="job-title">Senior Software Developer</p><p class="company">ETCTECH Global Sdn Bhd</p></div><span class="date-badge">2021 – 2022</span></div>
+      <ul>
+        <li><strong>Project Maintenance & Enhancement:</strong> Supported and enhanced multiple Laravel-based projects individually, taking responsibility for ongoing improvements, bug fixes, performance optimization, and deploying updates via cPanel hosting.</li>
+        <li class="project"><strong><a href="https://www.jlbeautycare.com.my/" target="_blank">JL Beauty:</a></strong> Took over the project from a junior developer, ensuring smooth maintenance and enhancements. Resolved multiple slow-loading performance issues, added new features like E-leave, integrated the Ipay88 payment gateway, fixed transaction bugs, and optimized sales reporting speed and support MY/SG cross country feature, cronjob calculation commission and more.<span class="chips"><span class="tag">Laravel</span><span class="tag">iPay88</span></span></li>
+        <li class="project"><strong><a href="https://www.eightiin.com/" target="_blank">Eightiin:</a></strong> Developed and enhanced features for the fashion e-commerce platform. Implemented a custom marquee header, integrated Facebook Pixel for tracking, developed the Lookbook feature, improved the email subscription pop-ups, built inventory management for complex SKUs with different colors and sizes, integrated the system to synchronize product information across platforms, implemented Google Tag Manager analytics, created promotion and discount settings, and added live chat functionality.<span class="chips"><span class="tag">Laravel</span></span></li>
+        <li class="project"><strong>Axiata Project :</strong> Implemented Laravel WebSockets for real-time features and green screen animation using Socket.IO to enable interactive screen effects and dynamic content display.<span class="chips"><span class="tag">Laravel WebSockets</span><span class="tag">Socket.IO</span></span></li>
+        <li><strong>Collaboration & Reporting:</strong> Coordinated closely with project leads and clients, reporting progress, gathering requirements, and ensuring solutions met business needs efficiently.</li>
+      </ul>
+    </div></div>
+
+    <div class="experience-item reveal" id="job4"><div class="experience-card">
+      <div class="experience-header"><div><p class="job-title">PHP Software Developer</p><p class="company">Wellous Sdn Bhd</p></div><span class="date-badge">Jun 2020 – May 2021</span></div>
+      <ul>
+        <li><strong>Full-Stack Development & Support:</strong> Worked in an Agile environment as a full-stack developer, assisting internal and overseas staff requests for the MLM system, developing new features, enhancing existing modules, optimizing code performance, and deploying updates.</li>
+        <li><strong>Multi-Country System Handling:</strong> Supported staff and dealers across multiple countries including Taiwan, Indonesia, Brunei, Malaysia, Singapore, Thailand, and more, ensuring smooth operations and system usability for all regions.</li>
+        <li><strong>Complex MLM System Implementation:</strong> Managed modules for Accounts, Reports, Commissions, Inventory, Courier Shipping, and Payment Gateways. Implemented complex commission calculation logic for dealers and generated large-scale transactional reports for management.</li>
+        <li><strong>Key Achievements:</strong>
+          <ul>
+            <li>Created a new E-ticket web app to handle support ticket submissions from mobile apps, routing tickets to internal staff for dealer support efficiently.</li>
+            <li>Implemented Midtrans payment gateway for seamless transactions for Indonesian dealers.</li>
+            <li>Contributed to system scalability and performance to handle multi-million-dollar monthly revenue and high transaction volumes during the pandemic MCO.</li>
+          </ul>
+        </li>
+        <li><strong>Collaboration & Cross-Functional Work:</strong> Coordinated with multiple internal departments to gather requirements, deliver solutions, and ensure system reliability for high-volume operations.</li>
+      </ul>
+    </div></div>
+
+    <div class="experience-item reveal" id="job5"><div class="experience-card">
+      <div class="experience-header"><div><p class="job-title">Software Developer</p><p class="company">XEERSOFT SDN BHD</p></div><span class="date-badge">Sep 2018 – May 2020</span></div>
+      <ul>
+        <li><strong>ERP System Development:</strong> Contributed to the development and maintenance of a large-scale ERP system built with vanilla PHP under guidance from senior developers.</li>
+        <li><strong>Module Support:</strong> Worked on various modules including Accounting, Inventory, Retail (POS), Loyalty Membership, HR & Payroll, Time Attendance, and reporting features.</li>
+        <li><strong>Feature Enhancement:</strong> Assisted in implementing and enhancing business logic based on client requirements, ensuring system functionality across different modules.</li>
+        <li><strong>Bug Fixing & Maintenance:</strong> Handled bug fixes, system improvements, and basic performance optimizations to maintain system stability.</li>
+        <li><strong>Reporting & APIs:</strong> Assisted in developing reporting features and JSON APIs for system integration.</li>
+        <li><strong>Learning & Collaboration:</strong> Worked closely with senior developers to understand system architecture, business logic, and best practices in software development.</li>
+      </ul>
+    </div></div>
+
+    <div class="experience-item reveal" id="job6"><div class="experience-card">
+      <div class="experience-header"><div><p class="job-title">Web Developer / Designer</p><p class="company">EVERWORKS</p></div><span class="date-badge">Mar 2016 – Feb 2017</span></div>
+      <ul>
+        <li><strong>Frontend Engineering:</strong> Converted complex PSD designs into responsive, pixel-perfect HTML/CSS layouts.</li>
+        <li><strong>UI/UX Maintenance:</strong> Managed company website performance and performed ongoing UI/UX optimizations.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="section-header reveal" id="background"><span class="section-number">03</span><h2>Background</h2></div>
+  <div class="two-col-grid">
+    <div class="info-card reveal">
+      <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+      <div class="education-item"><h4>Diploma in Information Technology</h4><p class="education-school">Multimedia University</p><p class="education-date">2013 – 2016</p></div>
+      <div class="education-item"><h4>Sijil Pelajaran Malaysia</h4><p class="education-school">S.M.K Bukit Mewah</p><p class="education-date">2008 – 2012</p></div>
+    </div>
+    <div class="info-card reveal">
+      <h3><i class="fas fa-language"></i> Languages</h3>
+      <div class="language-grid"><div class="language-pill">Chinese</div><div class="language-pill">English</div><div class="language-pill">Malay</div></div>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2026 Teo Soon Huat</p></footer>
+
+<script>
+// Scroll reveal animation (content stays visible if JavaScript is unavailable)
+document.documentElement.classList.add('js');
+const reveals = document.querySelectorAll('.reveal');
+const revealOnScroll = () => {
+    reveals.forEach(element => {
+        if (element.getBoundingClientRect().top < window.innerHeight - 40) {
+            element.classList.add('active');
+        }
+    });
+};
+window.addEventListener('scroll', revealOnScroll, { passive: true });
+window.addEventListener('resize', revealOnScroll);
+revealOnScroll();
+
+// Reading progress and current section in the navigation
+const bar = document.querySelector('.progress');
+const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const track = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    let current;
+    links.forEach(a => { if (document.querySelector(a.hash).getBoundingClientRect().top < 200) current = a; });
+    links.forEach(a => a.classList.toggle('on', a === current));
+};
+window.addEventListener('scroll', track, { passive: true });
+track();
+
+// Soft light that follows the pointer in the hero
+const hero = document.querySelector('.hero');
+hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--x', `${e.clientX - r.left}px`);
+    hero.style.setProperty('--y', `${e.clientY - r.top}px`);
+});
+
+// Technology map, built from the skill list below so the two always match
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const eco = document.querySelector('.eco');
+const tabs = eco.querySelector('.eco-tabs'), map = eco.querySelector('.eco-map');
+const groups = [...document.querySelectorAll('.skill-card')].map(card => ({
+    name: card.querySelector('h3').textContent.trim(),
+    tags: [...card.querySelectorAll('.tag')].map(t => t.textContent)
+}));
+const show = index => {
+    const { name, tags } = groups[index];
+    const points = tags.map((tag, i) => {
+        const angle = i / tags.length * Math.PI * 2 - Math.PI / 2;
+        return { tag, x: 50 + Math.cos(angle) * 35, y: 50 + Math.sin(angle) * 40 };
+    });
+    map.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+        points.map(p => `<line x1="50" y1="50" x2="${p.x}" y2="${p.y}"/>`).join('') + '</svg>';
+    [{ tag: name, x: 50, y: 50, hub: true }, ...points].forEach((p, i) => {
+        const node = document.createElement('span');
+        node.className = p.hub ? 'node hub' : 'node';
+        node.textContent = p.tag;
+        node.style.cssText = `left:${p.x}%;top:${p.y}%;animation-delay:${i * 40}ms`;
+        map.append(node);
+    });
+    [...tabs.children].forEach((b, i) => b.setAttribute('aria-pressed', i === index));
+};
+groups.forEach((g, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = g.name;
+    button.onclick = () => show(i);
+    tabs.append(button);
+});
+show(0);
+eco.hidden = false;
+revealOnScroll();
+
+// Magnetic contact buttons and tilting project cards, for mouse users only
+if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const follow = (selector, move) => document.querySelectorAll(selector).forEach(el => {
+        el.addEventListener('pointermove', e => {
+            const r = el.getBoundingClientRect();
+            move(el, (e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5);
+        });
+        el.addEventListener('pointerleave', () => el.style.transform = '');
+    });
+    follow('.contact-item', (el, x, y) => el.style.transform = `translate(${x * 10}px, ${y * 8}px)`);
+    follow('li.project', (el, x, y) => {
+        el.style.transform = `perspective(900px) rotateX(${-y * 3}deg) rotateY(${x * 3}deg)`;
+        el.style.setProperty('--mx', `${(x + .5) * 100}%`);
+        el.style.setProperty('--my', `${(y + .5) * 100}%`);
+    });
+}
+if (!still) addEventListener('scroll', () =>
+    document.body.style.setProperty('--drift', `${Math.sin(scrollY / 900) * 60}px`), { passive: true });
+
+// 3D hero: rotating wireframe solids and particles. Skipped if canvas is unavailable.
+(() => {
+    const canvas = document.querySelector('.space');
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    const f = 1.618;
+    const ico = [[-1,f,0],[1,f,0],[-1,-f,0],[1,-f,0],[0,-1,f],[0,1,f],[0,-1,-f],[0,1,-f],[f,0,-1],[f,0,1],[-f,0,-1],[-f,0,1]];
+    const cube = [-1,1].flatMap(x => [-1,1].flatMap(y => [-1,1].map(z => [x,y,z])));
+    const octa = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+    // Edges are the shortest vertex-to-vertex distances of each solid
+    const solid = (v, x, y, size) => {
+        const d = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
+        const min = Math.min(...v.slice(1).map(p => d(v[0], p)));
+        const edges = v.flatMap((a, i) => v.map((b, j) => [i, j]).filter(([i2, j]) => j > i && d(a, v[j]) < min + .01));
+        return { v, edges, x, y, size };
+    };
+    const solids = [solid(ico, .84, .24, 54), solid(cube, .62, .84, 26), solid(octa, .06, .1, 30)];
+    const dots = Array.from({ length: innerWidth < 700 ? 30 : 70 }, () => [Math.random(), Math.random(), Math.random() * .8 + .2]);
+    let w, h, mx = 0, my = 0, frame, visible = true;
+    const draw = time => {
+        const t = time / 1000;
+        ctx.clearRect(0, 0, w, h);
+        dots.forEach(([x, y, z]) => {
+            ctx.fillStyle = `rgba(190,225,255,${z * .6})`;
+            ctx.beginPath();
+            ctx.arc(x * w + mx * z * 30, ((y - t * .008 * z) % 1 + 1) % 1 * h + my * z * 30, z * 1.8, 0, 7);
+            ctx.fill();
+        });
+        solids.forEach((s, n) => {
+            const ay = t * .25 + n + mx, ax = t * .17 + my;
+            const size = s.size * (w < 700 ? .55 : 1);
+            const pts = s.v.map(([x, y, z]) => {
+                const x1 = x * Math.cos(ay) + z * Math.sin(ay), z1 = z * Math.cos(ay) - x * Math.sin(ay);
+                const y1 = y * Math.cos(ax) - z1 * Math.sin(ax), z2 = y * Math.sin(ax) + z1 * Math.cos(ax);
+                const k = 5 / (5 - z2);
+                return [s.x * w + x1 * size * k + mx * size, s.y * h + y1 * size * k + Math.sin(t + n) * 10, z2];
             });
-        };
-
-        window.addEventListener('scroll', revealOnScroll);
-        revealOnScroll(); // Initial check
-    </script>
+            s.edges.forEach(([a, b]) => {
+                ctx.strokeStyle = `rgba(142,230,201,${Math.max(.08, .3 + (pts[a][2] + pts[b][2]) * .1)})`;
+                ctx.beginPath();
+                ctx.moveTo(pts[a][0], pts[a][1]);
+                ctx.lineTo(pts[b][0], pts[b][1]);
+                ctx.stroke();
+            });
+        });
+    };
+    const loop = time => { draw(time); frame = requestAnimationFrame(loop); };
+    const run = () => {
+        cancelAnimationFrame(frame);
+        if (!still && visible && !document.hidden) frame = requestAnimationFrame(loop);
+    };
+    const size = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw(0);
+    };
+    canvas.parentElement.addEventListener('pointermove', e => {
+        mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+    });
+    addEventListener('resize', size);
+    document.addEventListener('visibilitychange', run);
+    if ('IntersectionObserver' in window)
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(canvas);
+    size();
+    run();
+})();
+</script>
 </body>
 </html>
